@@ -1,0 +1,5 @@
+aimChessCount: 1
+beginDistribute: 3, 0; 0, 0; 3, 3
+endDistribute: 2, 1
+rowBlocks: -1, 0, 4, 0; -1, 0, 4, 0; -1, 0, 4, 0; -1, 0, 4, 0
+colBlocks: -1, 0, 4, 0; -1, 0, 4, 0; -1, 0, 4, 0; -1, 0, 4, 0

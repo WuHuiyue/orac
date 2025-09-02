@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cppbuild",
+			"label": "C/C++: g++.exe build active file",
+			"command": "D:\\Program Files\\gcc-12\\mingw64\\bin\\g++.exe",
+			"args": [
+				"-std=c++17",
+				"-fdiagnostics-color=always",
+				"-g",
+				// "${workspaceFolder}\\src\\**.cpp",
+				"src/*.cpp",
+				// "-I",
+				// "${workspaceFolder}",
+				// "-I",
+				// "D:\\library\\boost_1_86_0",
+                "-I",
+                "D:\\library\\spdlog-1.15.3\\include",
+                "-L",
+                "D:\\library\\spdlog-1.15.3\\build",
+                "-l",
+                "spdlog",
+				"-o",
+				"${fileDirname}\\${fileBasenameNoExtension}.exe"
+			],
+			"options": {
+				// "cwd": "${fileDirname}"
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build",
+			"detail": "compiler: \"D:\\Program Files\\gcc-12\\mingw64\\bin\\g++.exe\""
+		}
+	]
+}
