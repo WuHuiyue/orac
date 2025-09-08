@@ -5,6 +5,8 @@
 #include "puzzle.h"
 #include "logger.h"
 
+#include "test/test.h"
+
 int main() {
     init_global_logger("logs/basic.log");
 
@@ -16,5 +18,11 @@ int main() {
     Puzzle& puzzle = Puzzle::getInstance();
     puzzle.init(puzzleFile);
     puzzle.printStatus();
+
+    Test test;
+    test.run();
+
+
+
     return 0;
 }

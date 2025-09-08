@@ -17,10 +17,10 @@ public:
     bool operator==(const Chess& rhs) const {
         return positions == rhs.positions;
     }
-    
-    Chess(int _count, std::vector<Position> _positions) : count(_count), positions(_positions) {}
 
-    Chess(const Chess& rhs) :
+    Chess(int _count, std::vector<Position> _positions) noexcept : count(_count), positions(_positions) {}
+
+    Chess(const Chess& rhs) noexcept :
             count(rhs.count), positions(rhs.positions)
     { }
 };

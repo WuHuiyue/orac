@@ -6,7 +6,7 @@
 			"label": "C/C++: g++.exe build active file",
 			"command": "D:\\Program Files\\gcc-12\\mingw64\\bin\\g++.exe",
 			"args": [
-				"-std=c++17",
+				"-std=c++20",
 				"-fdiagnostics-color=always",
 				"-g",
 				// "${workspaceFolder}\\src\\**.cpp",
@@ -19,8 +19,7 @@
                 "D:\\library\\spdlog-1.15.3\\include",
                 "-L",
                 "D:\\library\\spdlog-1.15.3\\build",
-                "-l",
-                "spdlog",
+                "-lspdlog",
 				"-o",
 				"${fileDirname}\\${fileBasenameNoExtension}.exe"
 			],

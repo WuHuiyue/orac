@@ -10,6 +10,8 @@
 // 而具体的行列分布，可以通过map/set 或者 位运算实现
 class BaseState {
 public:
+    BaseState() noexcept : hash_num(0) {}
+
     virtual ~BaseState() = default;
 
     // 棋盘状态比较，这里为了语义和容器支持(如std::set)保留const特性

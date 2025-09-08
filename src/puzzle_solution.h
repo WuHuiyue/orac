@@ -6,6 +6,8 @@ class PuzzleSolution {
 public:
     PuzzleSolution(const Puzzle& puzzle);
 
+    void solve();
+
 private:
-    std::vector<std::string> wordList;
+    const Puzzle& puzzle;
 };

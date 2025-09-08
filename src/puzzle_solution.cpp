@@ -1,9 +1,17 @@
 
 
 #include "puzzle_solution.h"
+#include "concurrent_flat_map.hpp"
+#include "concurrent_flat_set.hpp"
 
-PuzzleSolution::PuzzleSolution(const Puzzle& puzzle) {
-    // 根据 Puzzle 对象进行初始化
+PuzzleSolution::PuzzleSolution(const Puzzle& _puzzle) : puzzle(_puzzle) {
+
+}
+
+void PuzzleSolution::solve() {
+    // 解决问题的方法
+
+    // 1. 根据 Puzzle 对象进行初始化
     // 主要是初始化起始和最终状态，并为双向BFS做准备
 
     // 获取棋子数
@@ -17,6 +25,16 @@ PuzzleSolution::PuzzleSolution(const Puzzle& puzzle) {
     const auto& rowBlocks = puzzle.getRowBlocks();
     const auto& colBlocks = puzzle.getColBlocks();
 
-    
+    // 初始化起始和最终状态
+    boost::unordered::concurrent_flat_map<> forwardVisited, backwardVisited;
+    // std::unordered_set<std::string> forwardVisited, backwardVisited;
+    // std::queue<std::string> forwardQueue, backwardQueue;
 
+    // forwardQueue.push(beginState);
+    // backwardQueue.push(endState);
+    // forwardVisited.insert(beginState);
+    // backwardVisited.insert(endState);
+
+    // 2. 初始化双向BFS所需的数据结构
+    // 主要是前向和后向的队列，以及访问标记
 }
