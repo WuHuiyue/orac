@@ -1,8 +1,8 @@
 
 
 #include "puzzle_solution.h"
-#include "concurrent_flat_map.hpp"
-#include "concurrent_flat_set.hpp"
+#include "base_state.h"
+#include "set_state.h"
 
 PuzzleSolution::PuzzleSolution(const Puzzle& _puzzle) : puzzle(_puzzle) {
 
@@ -13,6 +13,10 @@ void PuzzleSolution::solve() {
 
     // 1. 根据 Puzzle 对象进行初始化
     // 主要是初始化起始和最终状态，并为双向BFS做准备
+
+    // 在这里定义具体地state实现方式
+    typedef BaseState base_state_t;
+    typedef SetState state_t;
 
     // 获取棋子数
     const int& aimChessCount = puzzle.getAimChessCount();
@@ -26,8 +30,9 @@ void PuzzleSolution::solve() {
     const auto& colBlocks = puzzle.getColBlocks();
 
     // 初始化起始和最终状态
-    boost::unordered::concurrent_flat_map<> forwardVisited, backwardVisited;
-    // std::unordered_set<std::string> forwardVisited, backwardVisited;
+    base_state_t beginStateObj, endStateObj;
+    ConcurrentStateSet forwardVisited, backwardVisited;
+
     // std::queue<std::string> forwardQueue, backwardQueue;
 
     // forwardQueue.push(beginState);

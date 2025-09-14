@@ -1,6 +1,8 @@
 #pragma once
 
 #include <vector>
+#include "concurrent_flat_map.hpp"
+#include "concurrent_flat_set.hpp"
 
 #include "chess.h"
 
@@ -10,7 +12,13 @@
 // 而具体的行列分布，可以通过map/set 或者 位运算实现
 class BaseState {
 public:
-    BaseState() noexcept : hash_num(0) {}
+    BaseState() : hash_num(0) {}
+
+    BaseState(BaseState&& rhs) noexcept :
+        chesses(std::move(rhs.chesses)),
+        moveSteps(std::move(rhs.moveSteps)),
+        hash_num(rhs.hash_num)
+    { }
 
     virtual ~BaseState() = default;
 
@@ -27,8 +35,22 @@ public:
     std::vector<Chess> chesses;
 
     // 棋盘状态的来源信息
-    std::vector<pii> moveSteps;
+    std::vector<std::vector<pii>> moveSteps;
 
     // 棋盘状态的哈希值
     mutable size_t hash_num;
 };
+
+struct StateHash {
+    size_t operator()(const BaseState& state) const {
+        return state.getHash();
+    }
+};
+
+struct StateEqual {
+    bool operator()(const BaseState& lhs, const BaseState& rhs) const {
+        return lhs.chesses == rhs.chesses;
+    }
+};
+
+typedef boost::unordered::concurrent_flat_set<BaseState, StateHash, StateEqual> ConcurrentStateSet;
